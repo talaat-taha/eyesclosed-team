@@ -1,0 +1,1712 @@
+{
+ "schema_version": "1",
+ "date": "2026-12-08",
+ "status": "in force (beta 1)",
+ "note": "The process as data. The hooks, the skills and the status screen read this file. check = deterministic means a script can check a file, field, hash, date or log line; judgment means a reviewer reads it. Copied into a project's process/ folder by gate.py init, then edited by hand by the person only.",
+ "roles": [
+  "person",
+  "orchestrator",
+  "researcher",
+  "analyst",
+  "psychologist",
+  "ux-designer",
+  "tech-lead",
+  "engineer",
+  "qa",
+  "reviewer",
+  "security",
+  "compliance"
+ ],
+ "stages": [
+  {
+   "id": "why",
+   "steps": [
+    "1"
+   ]
+  },
+  {
+   "id": "problem",
+   "steps": [
+    "2"
+   ]
+  },
+  {
+   "id": "solution",
+   "steps": [
+    "3",
+    "4a",
+    "4b",
+    "4c",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "id": "build",
+   "steps": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "id": "release_learn",
+   "steps": [
+    "13",
+    "14"
+   ]
+  }
+ ],
+ "dependency_met": [
+  "accepted",
+  "off for this tier or type",
+  "valid recorded skip"
+ ],
+ "reviewer_fallback": "if the named reviewer role is off, the reviewer role stands in; never the owner",
+ "accepter_fallback": "if the named accepter is a reviewer role and is off, the reviewer role accepts; never the owner; if the accepter is the person there is no fallback",
+ "owner_fallback": {
+  "rule": "a step whose owner role is off is run by the stand-in below. A stand-in is a hat (the main session reads the role card) or a fresh subagent. A stand-in is never the reviewer and never the accepter of that step. Beta 1.",
+  "by_step": {
+   "2": {
+    "role": "researcher",
+    "stand_in": "orchestrator hat",
+    "limit": "copies the person's own report or notes and adds no finding; the person accepts (bug fix)"
+   },
+   "4a": {
+    "role": "analyst",
+    "stand_in": "main session hat",
+    "limit": "never the reviewer"
+   },
+   "4b": {
+    "role": "psychologist",
+    "stand_in": "main session hat",
+    "limit": "if the ux-designer is also off, the reviewer reviews and accepts (solo)"
+   },
+   "4c": {
+    "role": "tech-lead",
+    "stand_in": "main session hat",
+    "limit": "the reviewer accepts"
+   },
+   "6": {
+    "role": "researcher",
+    "stand_in": "main session hat; the person runs the test",
+    "limit": "step 6 is off in types with no researcher"
+   },
+   "8": {
+    "role": "ux-designer",
+    "stand_in": "main session hat",
+    "limit": "the psychologist or, if off, the reviewer reviews"
+   },
+   "9": {
+    "role": "tech-lead",
+    "stand_in": "main session hat",
+    "limit": "the reviewer accepts"
+   },
+   "10": {
+    "role": "qa",
+    "stand_in": "fresh qa subagent",
+    "limit": "never the builder; never the main session"
+   },
+   "11": {
+    "role": "engineer",
+    "stand_in": "builder hat: the ux-designer or analyst hat, or the main session",
+    "limit": "the builder never reviews or accepts the build (no-code types)"
+   },
+   "12": {
+    "role": "qa",
+    "stand_in": "fresh qa subagent (model: fast at tiny)",
+    "limit": "never the builder; at tiny it runs the check and writes line 1"
+   },
+   "13": {
+    "role": "engineer",
+    "stand_in": "analyst hat writes the release words; the person publishes",
+    "limit": "compliance reviews; the person accepts"
+   },
+   "14": {
+    "role": "researcher",
+    "stand_in": "orchestrator hat",
+    "limit": "copies the number and the person's words; adds no finding"
+   }
+  },
+  "never_standing_in_for": [
+   "reviewer",
+   "qa",
+   "security",
+   "compliance"
+  ],
+  "note": "qa, reviewer, security and compliance are always fresh subagents, never a hat of the main session. Closes mismatches M1 to M4 and M7 to M9 of 02-roles.md section 5; M5 is closed by accepter_by_tier; M6 is advice."
+ },
+ "identity_note": "Three kinds of identity. (1) A subagent role: the hook sees agent_type (confirm C1). (2) The person: only a typed line seen by UserPromptSubmit (confirm C5). (3) The main session: no agent_type; the orchestrator, an injected main session and the person's hand edit look the same to a hook. So every person-only accept is a typed line, and text written by the main session (idea.md, options.md, decision.md, spec.md) carries no proof of who wrote it (soft).",
+ "person_only_accepts": {
+  "steps": [
+   "1",
+   "2",
+   "5",
+   "8",
+   "13",
+   "14"
+  ],
+  "also": {
+   "7": "at tiny and risky"
+  },
+  "how": "typed command only, recorded by the UserPromptSubmit hook (confirm C5); never a line from gate.py line"
+ },
+ "consults": {
+  "beta_1": "advice: a consult goes through the orchestrator and is logged; nothing is checked at PASS",
+  "required_checked_from": "beta 2",
+  "required": [
+   {
+    "from": "tech-lead",
+    "to": "security",
+    "when": "4c and 9 at a trust boundary"
+   },
+   {
+    "from": "orchestrator",
+    "to": "tech-lead and qa",
+    "when": "7 (they are also the reviewers, so their PASS lines are checked in beta 1)"
+   },
+   {
+    "from": "engineer",
+    "to": "tech-lead",
+    "when": "before a change the spec or tech design does not mention"
+   },
+   {
+    "from": "engineer",
+    "to": "qa",
+    "when": "a test that looks wrong"
+   }
+  ]
+ },
+ "default_loop_cap_review_rounds": 2,
+ "parallel_groups": {
+  "assess": [
+   "4a",
+   "4b",
+   "4c"
+  ],
+  "prepare": [
+   "8",
+   "9",
+   "10"
+  ]
+ },
+ "skip_reasons": {
+  "fix": "a bug, regression or security fix, with the report as evidence",
+  "experiment": "a throwaway prototype, marked as such",
+  "evidence-elsewhere": "a link or pasted source",
+  "requirement": "a legal, contract or platform requirement the person cites",
+  "trivial": "copy, config or style only, no behaviour change"
+ },
+ "skip_check": "U1 refuses a reason not allowed for the step and records one SKIP line with the person's own words. /status shows skips by reason. No reviewer checks a reason.",
+ "tiers": {
+  "tiny": {
+   "meaning": "no behaviour change, no new price or claim, one place",
+   "time_box_days": 1,
+   "steps_on": [
+    "1",
+    "7",
+    "11",
+    "12"
+   ],
+   "steps_if": {
+    "13": "leaves_folder"
+   },
+   "fold": {
+    "11": "12"
+   },
+   "depth": "one line per step; the spec is one criterion kept in idea.md",
+   "notes": "goal, spec, check and one non-builder review line. Step 7 is accepted by the person with step 1 (typed). Step 11 has no accept of its own: the one reviewer line at step 12 covers 11 and 12. A behaviour change is a floor question at step 1 and raises the tier; it never turns a step on inside tiny.",
+   "outputs": {
+    "7": "idea.md"
+   }
+  },
+  "small": {
+   "meaning": "known cause, narrow change",
+   "time_box_days": 3,
+   "steps_on": [
+    "1",
+    "2",
+    "7",
+    "10",
+    "11",
+    "12"
+   ],
+   "steps_if": {
+    "13": "leaves_folder"
+   },
+   "depth": "one line per step; step 2 is the one-line report in idea.md; step 10 is the failing reproduction",
+   "notes": "step 2 is the bug report; step 10 is the failing reproduction",
+   "outputs": {
+    "2": "idea.md"
+   }
+  },
+  "normal": {
+   "meaning": "new behaviour a person uses",
+   "time_box_days": 14,
+   "steps_on": [
+    "1",
+    "2",
+    "3",
+    "4a",
+    "5",
+    "6",
+    "7",
+    "10",
+    "11",
+    "12",
+    "14"
+   ],
+   "steps_if": {
+    "4b": "a person uses it",
+    "4c": "code is an option",
+    "8": "visible",
+    "9": "contract, trust boundary or spend changes",
+    "13": "leaves_folder"
+   },
+   "notes": "step 6 may be skipped with a typed reason"
+  },
+  "risky": {
+   "meaning": "money, personal data, a contract, a trust boundary, or leaves the folder",
+   "time_box_days": 42,
+   "steps_on": [
+    "1",
+    "2",
+    "3",
+    "4a",
+    "4c",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14"
+   ],
+   "steps_if": {
+    "4b": "a person uses it",
+    "8": "visible",
+    "13": "leaves_folder"
+   },
+   "extra_reviewers": {
+    "4c": "security",
+    "9": "security",
+    "12": "compliance",
+    "13": "compliance"
+   },
+   "notes": "tech-lead, security and compliance come on at this tier. Step 7 is accepted by the person (accepter_by_tier). Hold-out tests in step 10 come in beta 2."
+  }
+ },
+ "tier_rules": {
+  "order": [
+   "tiny",
+   "small",
+   "normal",
+   "risky"
+  ],
+  "chosen_at": "1",
+  "floor_questions": [
+   "person_other_than_builder_uses_or_sees",
+   "changes_behaviour",
+   "touches_money_personal_data_contract_or_trust_boundary",
+   "leaves_folder",
+   "spends_money_or_paid_tokens",
+   "cause_and_fix_known"
+  ],
+  "floor": {
+   "risky_if_any": [
+    "touches_money_personal_data_contract_or_trust_boundary",
+    "leaves_folder",
+    "spends_money_or_paid_tokens"
+   ],
+   "normal_if_any": [
+    "person_other_than_builder_uses_or_sees",
+    "changes_behaviour"
+   ],
+   "small_if": "a normal condition holds and cause_and_fix_known and the change is narrow",
+   "tiny_if": "all answers no (a visible change with no new behaviour, price or claim stays tiny)"
+  },
+  "can_only_be_raised": true,
+  "raise_by": "orchestrator proposal confirmed by the person; an automatic raise from changed paths in config comes in beta 2",
+  "lowering": "never; use skips with typed reasons instead",
+  "when_in_doubt": "choose higher",
+  "accepter_by_tier": {
+   "7": {
+    "tiny": "person",
+    "small": "qa",
+    "normal": "qa",
+    "risky": "person"
+   }
+  },
+  "can_never_be_skipped": {
+   "steps": [
+    "1",
+    "7",
+    "11",
+    "12"
+   ],
+   "rules": [
+    "a review of the builder's work by someone who is not the builder (at 11; at tiny the folded line at 12)",
+    "the never_off list N1 to N9",
+    "feasibility (4c or 9) and the person's yes when money, a trust boundary or leaving the folder is involved"
+   ],
+   "note": "step 11 at tiny is folded into 12, not skipped"
+  }
+ },
+ "types": {
+  "new_product": {
+   "example": "neighbourhood tool library app",
+   "start_tier": "normal_or_risky",
+   "roles_on": [
+    "researcher",
+    "analyst",
+    "psychologist",
+    "ux-designer",
+    "tech-lead",
+    "engineer",
+    "qa",
+    "reviewer"
+   ]
+  },
+  "new_feature": {
+   "example": "a reserve-a-tool button",
+   "start_tier": "normal",
+   "roles_on": [
+    "researcher",
+    "analyst",
+    "ux-designer",
+    "tech-lead",
+    "engineer",
+    "qa",
+    "reviewer",
+    "psychologist (if people use it)"
+   ]
+  },
+  "bug_fix": {
+   "example": "login bug",
+   "start_tier": "small",
+   "roles_on": [
+    "engineer",
+    "qa",
+    "reviewer"
+   ],
+   "hats": {
+    "researcher": "the orchestrator copies the person's own report (step 2); the person accepts"
+   }
+  },
+  "page_or_content": {
+   "example": "pricing page",
+   "start_tier": "normal",
+   "roles_on": [
+    "researcher",
+    "analyst",
+    "ux-designer",
+    "qa",
+    "reviewer",
+    "psychologist (if users see the page)"
+   ],
+   "hats": {
+    "engineer": "the ux-designer or analyst hat builds; the person publishes",
+    "psychologist": "main session hat when users see the page, else step 4b is off",
+    "qa": "fresh qa subagent writes and runs a Markdown checklist"
+   },
+   "notes": "no code; tests are a Markdown checklist"
+  },
+  "experiment": {
+   "example": "throwaway prototype",
+   "start_tier": "small",
+   "roles_on": [
+    "engineer",
+    "qa",
+    "reviewer"
+   ],
+   "hats": {
+    "qa": "fresh qa subagent, light"
+   },
+   "notes": "marked experiment; open skips shown by status; not releasable as is"
+  },
+  "internal_change": {
+   "example": "rename a folder",
+   "start_tier": "tiny",
+   "roles_on": [
+    "engineer",
+    "qa (fast, step 12 only)",
+    "reviewer"
+   ],
+   "hats": {
+    "qa": "fresh qa subagent runs the check at step 12"
+   }
+  },
+  "research_question": {
+   "example": "do people want this",
+   "start_tier": "small",
+   "roles_on": [
+    "researcher",
+    "reviewer"
+   ],
+   "notes": "stops at 2 or 6; no build"
+  },
+  "always_on_by_trigger": {
+   "security": "trust boundary or personal data",
+   "compliance": "something leaves the folder",
+   "tech-lead": "tier risky, so that 4c and 9 have an owner"
+  }
+ },
+ "steps": [
+  {
+   "id": "1",
+   "name": "Goal",
+   "stage": "why",
+   "owner": "orchestrator",
+   "reviewer": [],
+   "accepter": "person",
+   "accept_how": "typed",
+   "depends_on": [],
+   "parallel_group": null,
+   "entry": [
+    "an idea exists",
+    "person present"
+   ],
+   "exit": [
+    {
+     "text": "one outcome with a number and a date",
+     "check": "deterministic"
+    },
+    {
+     "text": "why now, one line",
+     "check": "deterministic"
+    },
+    {
+     "text": "kill criterion",
+     "check": "deterministic"
+    },
+    {
+     "text": "tier and type recorded",
+     "check": "deterministic"
+    },
+    {
+     "text": "measuring-window end date for step 14; time box in days as one advice line",
+     "check": "deterministic"
+    },
+    {
+     "text": "outcome is a change in the world, not a feature name",
+     "check": "judgment"
+    }
+   ],
+   "reject_if": [
+    "no number",
+    "no date",
+    "outcome is a feature name",
+    "no kill criterion",
+    "tier missing"
+   ],
+   "output": "idea.md",
+   "loop_cap": null,
+   "skippable": false,
+   "skip_reasons": [],
+   "probes": [
+    {
+     "pattern": "^outcome:.*\\d",
+     "msg": "an outcome line with a number"
+    },
+    {
+     "pattern": "^why_now:\\s*\\S",
+     "msg": "a why_now line"
+    },
+    {
+     "pattern": "^kill:\\s*\\S",
+     "msg": "a kill line"
+    },
+    {
+     "pattern": "^measure_end:\\s*\\d{4}-\\d\\d-\\d\\d",
+     "msg": "a measure_end date (YYYY-MM-DD)"
+    },
+    {
+     "pattern": "^tier:\\s*(tiny|small|normal|risky)\\s*$",
+     "msg": "a tier line"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Problem",
+   "stage": "problem",
+   "owner": "researcher",
+   "owner_fallback": "orchestrator hat (copies the person's own report; adds no finding)",
+   "reviewer": [
+    "reviewer"
+   ],
+   "accepter": "person",
+   "accept_how": "typed",
+   "depends_on": [
+    "1"
+   ],
+   "parallel_group": null,
+   "entry": [
+    "dep:1",
+    "consent line in reviews.md typed by the person before conversations"
+   ],
+   "exit": [
+    {
+     "text": ">=3 real people or 1 checkable data source, each dated",
+     "check": "deterministic"
+    },
+    {
+     "text": "problem in one sentence, linked to the step 1 number",
+     "check": "deterministic"
+    },
+    {
+     "text": "evidence is what people did, not what they would like",
+     "check": "judgment"
+    },
+    {
+     "text": "who, what they do today, how often, cost, each with a source",
+     "check": "deterministic"
+    },
+    {
+     "text": "recommendation: go or stop",
+     "check": "deterministic"
+    }
+   ],
+   "reject_if": [
+    "only opinions or hypotheticals",
+    "fewer than 3 people and no data source",
+    "undated source",
+    "cost with no source",
+    "notes contain names, emails or phone numbers"
+   ],
+   "output": "problem.md",
+   "loop_cap": 2,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "evidence-elsewhere",
+    "requirement",
+    "trivial"
+   ],
+   "probes": [
+    {
+     "pattern": "^problem:\\s*\\S",
+     "msg": "a problem line"
+    },
+    {
+     "pattern": "^recommendation:\\s*(go|stop)\\b",
+     "msg": "a recommendation line: go or stop"
+    },
+    {
+     "pattern": "^source:.*\\d{4}-\\d\\d-\\d\\d",
+     "msg": "at least one dated source line"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "name": "Options",
+   "stage": "solution",
+   "owner": "orchestrator",
+   "reviewer": [
+    "reviewer"
+   ],
+   "accepter": "reviewer",
+   "depends_on": [
+    "2"
+   ],
+   "parallel_group": null,
+   "entry": [
+    "dep:2",
+    "step 2 recommendation is go"
+   ],
+   "exit": [
+    {
+     "text": ">=2 real options plus do nothing",
+     "check": "deterministic"
+    },
+    {
+     "text": "one option needs no software",
+     "check": "deterministic"
+    },
+    {
+     "text": "each option: what it is; what must be true",
+     "check": "deterministic"
+    }
+   ],
+   "reject_if": [
+    "options differ only in size",
+    "do nothing missing",
+    "option with no 'must be true'"
+   ],
+   "output": "options.md",
+   "loop_cap": 2,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "trivial",
+    "evidence-elsewhere",
+    "experiment",
+    "requirement"
+   ],
+   "probes": [
+    {
+     "pattern": "^#+\\s.*do nothing",
+     "msg": "a 'do nothing' option heading"
+    },
+    {
+     "pattern": "must be true",
+     "msg": "a 'must be true' line per option"
+    }
+   ]
+  },
+  {
+   "id": "4a",
+   "name": "Assess: business",
+   "stage": "solution",
+   "owner": "analyst",
+   "owner_fallback": "main session hat",
+   "reviewer": [
+    "reviewer"
+   ],
+   "accepter": "reviewer",
+   "depends_on": [
+    "3"
+   ],
+   "parallel_group": "assess",
+   "entry": [
+    "dep:3"
+   ],
+   "exit": [
+    {
+     "text": "each option: beneficiary, cost, main risk, what we give up",
+     "check": "deterministic"
+    },
+    {
+     "text": "success metric tied to the step 1 number",
+     "check": "deterministic"
+    },
+    {
+     "text": "riskiest assumption per option",
+     "check": "deterministic"
+    },
+    {
+     "text": "costs and benefits sourced or marked as a guess",
+     "check": "judgment"
+    }
+   ],
+   "reject_if": [
+    "option missing",
+    "unsourced number not marked as guess",
+    "metric unrelated to step 1"
+   ],
+   "output": "assess-business.md",
+   "loop_cap": 2,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "experiment",
+    "trivial",
+    "evidence-elsewhere",
+    "requirement"
+   ],
+   "probes": [
+    {
+     "pattern": "^#+\\s",
+     "msg": "at least one heading"
+    }
+   ]
+  },
+  {
+   "id": "4b",
+   "name": "Assess: people",
+   "stage": "solution",
+   "owner": "psychologist",
+   "owner_fallback": "main session hat; if the ux-designer is also off the reviewer reviews and accepts",
+   "reviewer": [
+    "ux-designer"
+   ],
+   "accepter": "ux-designer",
+   "depends_on": [
+    "3"
+   ],
+   "parallel_group": "assess",
+   "entry": [
+    "dep:3",
+    "a person other than the builder will use the result"
+   ],
+   "exit": [
+    {
+     "text": "each option rated fine, risk (with fix) or blocker on effort, trust, habit, adoption, bias",
+     "check": "deterministic"
+    },
+    {
+     "text": "each rating has a reason a user would recognise",
+     "check": "judgment"
+    },
+    {
+     "text": "each blocker names the change that clears it",
+     "check": "deterministic"
+    }
+   ],
+   "reject_if": [
+    "rating with no reason",
+    "blocker with no fix path",
+    "claims about people beyond step 2 evidence, not marked as guess"
+   ],
+   "output": "assess-people.md",
+   "loop_cap": 2,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "experiment",
+    "trivial"
+   ],
+   "probes": [
+    {
+     "pattern": "^#+\\s",
+     "msg": "at least one heading"
+    }
+   ]
+  },
+  {
+   "id": "4c",
+   "name": "Assess: feasibility",
+   "stage": "solution",
+   "owner": "tech-lead",
+   "owner_fallback": "main session hat",
+   "reviewer": [
+    "reviewer",
+    "security (at a trust boundary)"
+   ],
+   "consulted": [
+    "engineer"
+   ],
+   "accepter": "reviewer",
+   "depends_on": [
+    "3"
+   ],
+   "parallel_group": "assess",
+   "entry": [
+    "dep:3",
+    "code or a technical change is a possible option"
+   ],
+   "exit": [
+    {
+     "text": "five lines per option: smallest version and time; parts touched; contract change; trust boundary; spend",
+     "check": "deterministic"
+    },
+    {
+     "text": "verdict per option: yes, no or yes-if",
+     "check": "deterministic"
+    },
+    {
+     "text": "any spend is also in spend.md",
+     "check": "deterministic"
+    },
+    {
+     "text": "time estimate honest for a version one person can build",
+     "check": "judgment"
+    }
+   ],
+   "reject_if": [
+    "a line missing",
+    "trust boundary 'none' with no check named",
+    "spend with no figure"
+   ],
+   "output": "assess-feasibility.md",
+   "loop_cap": 2,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "trivial",
+    "experiment"
+   ],
+   "not_skippable_if": [
+    "spend",
+    "trust_boundary",
+    "leaves_folder"
+   ],
+   "probes": [
+    {
+     "pattern": "^#+\\s",
+     "msg": "at least one heading"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "name": "Decide",
+   "stage": "solution",
+   "owner": "orchestrator",
+   "reviewer": [],
+   "accepter": "person",
+   "accept_how": "typed",
+   "depends_on": [
+    "4a",
+    "4b",
+    "4c"
+   ],
+   "parallel_group": null,
+   "join": true,
+   "entry": [
+    "every on part of step 4 is met (join)"
+   ],
+   "exit": [
+    {
+     "text": "chosen option or stop, person as decider",
+     "check": "deterministic"
+    },
+    {
+     "text": "what we are NOT doing",
+     "check": "deterministic"
+    },
+    {
+     "text": "riskiest assumption to test in step 6",
+     "check": "deterministic"
+    },
+    {
+     "text": "status accepted",
+     "check": "deterministic"
+    }
+   ],
+   "reject_if": [
+    "recommendation hides a blocker from 4b or a 'no' from 4c",
+    "no 'not doing' line"
+   ],
+   "output": "decision.md",
+   "loop_cap": null,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "trivial",
+    "requirement",
+    "experiment"
+   ],
+   "probes": [
+    {
+     "pattern": "^decider:\\s*\\S",
+     "msg": "a Decider line"
+    },
+    {
+     "pattern": "^decision:\\s*\\S",
+     "msg": "a decision line"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "name": "Prove by hand",
+   "stage": "solution",
+   "owner": "researcher",
+   "owner_fallback": "main session hat; the person runs the test",
+   "reviewer": [
+    "reviewer"
+   ],
+   "accepter": "reviewer",
+   "depends_on": [
+    "5"
+   ],
+   "parallel_group": null,
+   "entry": [
+    "dep:5",
+    "step 5 is go",
+    "consent line for the users",
+    "pass-mark file committed before any test"
+   ],
+   "exit": [
+    {
+     "text": "pass mark written before the test",
+     "check": "deterministic"
+    },
+    {
+     "text": ">=3 users tried it",
+     "check": "deterministic"
+    },
+    {
+     "text": "result against the pass mark",
+     "check": "deterministic"
+    },
+    {
+     "text": "one of: go, change (back to 3), stop",
+     "check": "deterministic"
+    },
+    {
+     "text": "users come from the step 2 group",
+     "check": "judgment"
+    }
+   ],
+   "reject_if": [
+    "pass mark written after the result",
+    "fewer than 3 users",
+    "result reworded to fit"
+   ],
+   "output": "proof.md",
+   "loop_cap": 2,
+   "loop_back": {
+    "to": "3",
+    "max_per_goal": 2
+   },
+   "skippable": true,
+   "skip_reasons": [
+    "evidence-elsewhere",
+    "experiment",
+    "fix",
+    "trivial",
+    "requirement"
+   ],
+   "probes": [
+    {
+     "pattern": "^pass-mark:\\s*\\S",
+     "msg": "a pass-mark line"
+    },
+    {
+     "pattern": "^result:\\s*\\S",
+     "msg": "a result line"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "name": "Spec",
+   "stage": "build",
+   "owner": "orchestrator",
+   "reviewer": [
+    "qa",
+    "tech-lead"
+   ],
+   "accepter": "qa",
+   "accepter_by_tier": {
+    "tiny": "person",
+    "small": "qa",
+    "normal": "qa",
+    "risky": "person"
+   },
+   "accept_how": "typed where the accepter is the person",
+   "depends_on": [
+    "6"
+   ],
+   "parallel_group": null,
+   "entry": [
+    "dep:6 (nearest met step before it if 6 is off or skipped)"
+   ],
+   "exit": [
+    {
+     "text": "user story with a named persona",
+     "check": "deterministic"
+    },
+    {
+     "text": "1-3 Given/When/Then criteria per story",
+     "check": "deterministic"
+    },
+    {
+     "text": "scope and non-goals",
+     "check": "deterministic"
+    },
+    {
+     "text": "tier confirmed against paths and flags; can only be raised",
+     "check": "deterministic"
+    },
+    {
+     "text": "both reviewer lines PASS (at tiny: none; the person accepts one criterion)",
+     "check": "deterministic"
+    },
+    {
+     "text": "every criterion is observable: a test could fail it",
+     "check": "judgment"
+    }
+   ],
+   "reject_if": [
+    "criterion with no measure ('fast', 'intuitive')",
+    "no non-goals",
+    "story with no persona"
+   ],
+   "output": "spec.md",
+   "loop_cap": 2,
+   "skippable": false,
+   "skip_reasons": [],
+   "probes": [
+    {
+     "pattern": "^\\s*[-*]\\s*\\[[ xX]\\]",
+     "msg": "at least one checklist criterion (- [ ] ...)"
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "name": "Design",
+   "stage": "build",
+   "owner": "ux-designer",
+   "owner_fallback": "main session hat",
+   "reviewer": [
+    "psychologist"
+   ],
+   "accepter": "person",
+   "accept_how": "typed",
+   "depends_on": [
+    "7"
+   ],
+   "parallel_group": "prepare",
+   "entry": [
+    "dep:7",
+    "a person other than the builder sees something new"
+   ],
+   "exit": [
+    {
+     "text": "every criterion appears in a flow",
+     "check": "deterministic"
+    },
+    {
+     "text": "empty, error and loading states listed",
+     "check": "deterministic"
+    },
+    {
+     "text": "accessibility basics listed",
+     "check": "deterministic"
+    },
+    {
+     "text": "words match what step 2 users said",
+     "check": "judgment"
+    }
+   ],
+   "reject_if": [
+    "criterion with no flow",
+    "no error state",
+    "labels users never used"
+   ],
+   "output": "design.md",
+   "loop_cap": 2,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "experiment",
+    "trivial"
+   ],
+   "probes": [
+    {
+     "pattern": "^#+\\s",
+     "msg": "at least one heading"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "name": "Tech design",
+   "stage": "build",
+   "owner": "tech-lead",
+   "owner_fallback": "main session hat",
+   "reviewer": [
+    "reviewer",
+    "security (at a trust boundary)"
+   ],
+   "consulted": [
+    "engineer"
+   ],
+   "accepter": "reviewer",
+   "depends_on": [
+    "7"
+   ],
+   "parallel_group": "prepare",
+   "entry": [
+    "dep:7",
+    "a contract, trust boundary or spend changes"
+   ],
+   "exit": [
+    {
+     "text": "every triggered artifact exists",
+     "check": "deterministic"
+    },
+    {
+     "text": "spend has a spend.md row and the person's yes line",
+     "check": "deterministic"
+    },
+    {
+     "text": "design satisfies every criterion",
+     "check": "judgment"
+    },
+    {
+     "text": "rollback line for anything that leaves the folder",
+     "check": "deterministic"
+    }
+   ],
+   "reject_if": [
+    "trigger fired and artifact missing",
+    "spend without a yes line"
+   ],
+   "output": "tech-design.md",
+   "loop_cap": 2,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "trivial",
+    "experiment"
+   ],
+   "not_skippable_if": [
+    "trigger_fired"
+   ],
+   "probes": [
+    {
+     "pattern": "^#+\\s",
+     "msg": "at least one heading"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "name": "Tests first",
+   "stage": "build",
+   "owner": "qa",
+   "owner_fallback": "fresh qa subagent, never the builder",
+   "reviewer": [
+    "reviewer"
+   ],
+   "accepter": "reviewer",
+   "depends_on": [
+    "7"
+   ],
+   "parallel_group": "prepare",
+   "conditional_depends_on": {
+    "8": "tests touch screens"
+   },
+   "entry": [
+    "dep:7",
+    "tests that touch screens also wait for 8"
+   ],
+   "exit": [
+    {
+     "text": "every criterion has a test id",
+     "check": "deterministic"
+    },
+    {
+     "text": "red run recorded and dated before the first build commit",
+     "check": "deterministic"
+    },
+    {
+     "text": "tests can fail for the right reason",
+     "check": "judgment"
+    },
+    {
+     "text": "tests in the acceptance folder, writable only by qa",
+     "check": "deterministic"
+    },
+    {
+     "text": "risky tier only: hold-out set that engineers never see",
+     "check": "deterministic",
+     "release": "beta 2"
+    }
+   ],
+   "reject_if": [
+    "criterion without a test",
+    "red run missing",
+    "test that cannot fail"
+   ],
+   "output": "tests.md",
+   "loop_cap": 2,
+   "skippable": true,
+   "skip_reasons": [
+    "experiment",
+    "trivial"
+   ],
+   "not_skippable_if": [
+    "type:bug_fix"
+   ],
+   "probes": [
+    {
+     "pattern": "^red-run:\\s*\\S.*\\d{4}-\\d\\d-\\d\\d",
+     "msg": "a red-run line with a file and a date"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "name": "Build",
+   "stage": "build",
+   "owner": "engineer",
+   "owner_fallback": "builder hat (no-code types); never the reviewer",
+   "reviewer": [
+    "tech-lead",
+    "reviewer"
+   ],
+   "accepter": "reviewer",
+   "depends_on": [
+    "8",
+    "9",
+    "10"
+   ],
+   "parallel_group": null,
+   "join": true,
+   "reviewer_fallback": "reviewer alone when the tech-lead is off, and always at tiny and small",
+   "fold_at_tiny": "12",
+   "never_reopens": [
+    "10"
+   ],
+   "entry": [
+    "8, 9, 10 each met, off or skipped (join)",
+    "active branch is the idea's branch"
+   ],
+   "exit": [
+    {
+     "text": "project check is green, result recorded",
+     "check": "deterministic"
+    },
+    {
+     "text": "no builder change under acceptance or protected paths",
+     "check": "deterministic"
+    },
+    {
+     "text": "each change is small and matches the spec",
+     "check": "judgment"
+    },
+    {
+     "text": "a reviewer line per change",
+     "check": "deterministic"
+    }
+   ],
+   "reject_if": [
+    "test edited to pass",
+    "change the spec does not mention",
+    "check is red"
+   ],
+   "output": "build.md + commits",
+   "loop_cap": 2,
+   "skippable": false,
+   "skip_reasons": [],
+   "probes": [
+    {
+     "pattern": "^commit:\\s*\\S",
+     "msg": "a commit line"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "name": "Verdict",
+   "stage": "build",
+   "owner": "qa",
+   "owner_fallback": "fresh qa subagent at every tier (model: fast at tiny)",
+   "reviewer": [
+    "reviewer",
+    "compliance (risky tier)"
+   ],
+   "accepter": "reviewer",
+   "depends_on": [
+    "11"
+   ],
+   "parallel_group": null,
+   "entry": [
+    "dep:11"
+   ],
+   "exit": [
+    {
+     "text": "acceptance tests ran on the exact commit, output saved",
+     "check": "deterministic"
+    },
+    {
+     "text": "every criterion scored pass or fail",
+     "check": "deterministic"
+    },
+    {
+     "text": "report matches the output, no gap",
+     "check": "judgment"
+    },
+    {
+     "text": "code restored to last good state after a FAIL, before a rerun",
+     "check": "deterministic"
+    },
+    {
+     "text": "verdict shown to the person unedited, line 1 first",
+     "check": "deterministic"
+    }
+   ],
+   "reject_if": [
+    "report claims more than the output shows",
+    "criterion unscored",
+    "verdict on a different commit"
+   ],
+   "output": "verdict.md",
+   "loop_cap": 2,
+   "loop_back": {
+    "to": "11",
+    "restore_first": true,
+    "third_rerun_needs": "person"
+   },
+   "skippable": false,
+   "skip_reasons": [],
+   "probes": [
+    {
+     "pattern": "^verdict:\\s*(pass|fail)\\b",
+     "msg": "a verdict line"
+    },
+    {
+     "pattern": "^check:\\s*\\S",
+     "msg": "a check line"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "name": "Release",
+   "stage": "release_learn",
+   "owner": "engineer",
+   "owner_fallback": "analyst hat writes the release words; the person publishes",
+   "co_owner": "analyst (launch words)",
+   "reviewer": [
+    "compliance"
+   ],
+   "accepter": "person",
+   "accept_how": "typed",
+   "depends_on": [
+    "12"
+   ],
+   "parallel_group": null,
+   "entry": [
+    "dep:12 is PASS",
+    "something leaves the folder or reaches a customer"
+   ],
+   "exit": [
+    {
+     "text": "compliance PASS on the exact tree hash",
+     "check": "deterministic"
+    },
+    {
+     "text": "tested rollback, output saved",
+     "check": "deterministic"
+    },
+    {
+     "text": "every public claim links to a verdict",
+     "check": "deterministic"
+    },
+    {
+     "text": "person's yes line on the tree hash",
+     "check": "deterministic"
+    },
+    {
+     "text": "words claim no more than the verdict shows",
+     "check": "judgment"
+    }
+   ],
+   "reject_if": [
+    "tree changed after review",
+    "claim with no verdict behind it",
+    "no rollback"
+   ],
+   "output": "release.md",
+   "loop_cap": 2,
+   "skippable": false,
+   "skip_reasons": [],
+   "not_skippable_if": [
+    "leaves_folder"
+   ],
+   "off_when": "nothing leaves the folder (off, not a skip)",
+   "probes": [
+    {
+     "pattern": "^tree:\\s*[0-9a-f]{12}\\b",
+     "msg": "a tree line (12 hex)"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "name": "Learn",
+   "stage": "release_learn",
+   "owner": "researcher",
+   "owner_fallback": "orchestrator hat (copies the number and the person's words)",
+   "co_owner": "orchestrator",
+   "reviewer": [],
+   "accepter": "person",
+   "accept_how": "typed",
+   "depends_on": [
+    "13"
+   ],
+   "parallel_group": null,
+   "entry": [
+    "dep:13 (or 12 if 13 is off)",
+    "measuring-window end date has passed"
+   ],
+   "exit": [
+    {
+     "text": "number against the target",
+     "check": "deterministic"
+    },
+    {
+     "text": "what we learned; which assumptions changed",
+     "check": "deterministic"
+    },
+    {
+     "text": "one of: keep, change (naming the step that reopens), drop",
+     "check": "deterministic"
+    },
+    {
+     "text": "no data by the end date means drop",
+     "check": "deterministic"
+    }
+   ],
+   "reject_if": [
+    "no number and no stated reason for none"
+   ],
+   "output": "learn.md",
+   "loop_cap": null,
+   "skippable": true,
+   "skip_reasons": [
+    "fix",
+    "trivial"
+   ],
+   "probes": [
+    {
+     "pattern": "^result:\\s*\\S",
+     "msg": "a result line"
+    }
+   ]
+  }
+ ],
+ "gates": {
+  "deterministic": [
+   "G-entry",
+   "G-form",
+   "G-accept",
+   "G-code-open",
+   "G-tests-first",
+   "G-check",
+   "G-skip",
+   "G-tier",
+   "G-spend",
+   "G-leave",
+   "G-protected",
+   "G-self",
+   "G-failclosed"
+  ],
+  "judgment": [
+   "G-substance"
+  ],
+  "judgment_never_alone_for": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "platform_dependency": {
+   "G-entry": "C2, C4",
+   "G-form": "C2, C4",
+   "G-accept": "C1 for who wrote a line; the build-time test of process.json needs no platform fact",
+   "G-code-open": "C2, C4",
+   "G-tests-first": "C2",
+   "G-check": "none beyond C2 for the verdict file; the check itself is a script",
+   "G-skip": "C5",
+   "G-tier": "C2",
+   "G-spend": "C5 (the typed yes only)",
+   "G-leave": "C2 (known command forms only)",
+   "G-protected": "C1, C2",
+   "G-self": "C1",
+   "G-failclosed": "C8"
+  },
+  "removed_in_beta_1": {
+   "G-skip-valid": "cut: a reviewer cannot check the evidence behind a reason; the count of skips by reason in /status is the check",
+   "G-timebox": "the time box is one advice line in idea.md; /status shows the day count",
+   "G-loop": "kept only as the round counter inside gate.py line (rule W4)",
+   "G-consent": "kept as the typed consent line, an entry condition of G-entry; the contact-data scan is beta 2"
+  },
+  "note": "13 gates. A gate marked deterministic is only as hard as its platform_dependency is confirmed in the P0 spike."
+ },
+ "loop_rules": {
+  "review_fail": {
+   "to": "owner",
+   "max_rounds": 2,
+   "then": "person decides"
+  },
+  "prove_change": {
+   "to": "3",
+   "max_per_goal": 2,
+   "then": "person stops or re-scopes"
+  },
+  "verdict_fail": {
+   "to": "11",
+   "restore_first": true,
+   "third_rerun_needs": "person"
+  },
+  "spec_change": {
+   "reopens": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ]
+  },
+  "build_failure": {
+   "reopens_tests": false
+  },
+  "reopen": {
+   "beta 1": "step reopens when its section hash changes",
+   "beta 2": "direct dependents marked by hash chain"
+  },
+  "counter": "the round count is a counter inside gate.py line (rule W4), not a separate rule"
+ },
+ "stop_rules": {
+  "person_may_stop_any_step": true,
+  "roles_may_recommend_only": true,
+  "kill_criterion_checked_at": [
+   "2",
+   "5",
+   "6",
+   "14"
+  ],
+  "kill_default_if_no_answer": "stop",
+  "no_data_at_14": "drop",
+  "restart": "new goal line linking to the old record"
+ },
+ "time_box": {
+  "kind": "advice",
+  "days_by_tier": {
+   "tiny": 1,
+   "small": 3,
+   "normal": 14,
+   "risky": 42
+  },
+  "person_may_change_at": "1",
+  "later": "can only be shortened",
+  "one_line": "stored in idea.md; /status shows the day count, 'time box reached' at 1x and 'time box passed, ask the person' at 2x",
+  "hook_rule": "none in beta 1; a refusal at 2x is beta 2 and only if the beta shows overruns"
+ },
+ "files": {
+  "idea_folder": "ideas/<idea-id>/",
+  "state": [
+   "idea.md",
+   "status.md",
+   "reviews.md (append-only)"
+  ],
+  "global": [
+   "spend.md",
+   "log.md",
+   "process/process.json"
+  ]
+ },
+ "never_off": [
+  {
+   "id": "N1",
+   "name": "safety",
+   "rule": "no destructive or out-of-folder actions; no secrets in the repo",
+   "gate": "G-protected; B1 destructive list; W5 secret patterns",
+   "kind": "deterministic patterns plus reviewer; not a sandbox; shell forms outside the list slip",
+   "platform_dependency": "C2"
+  },
+  {
+   "id": "N2",
+   "name": "spend",
+   "rule": "spend needs the person's yes first",
+   "gate": "G-spend",
+   "kind": "hard only for the logged yes: a typed line before a step with spend is accepted. At run time it is advice plus log: no hook sees a paid call",
+   "platform_dependency": "C5"
+  },
+  {
+   "id": "N3",
+   "name": "leaving the folder",
+   "rule": "publish, send or push to a public place needs the person's yes on the exact tree hash and a compliance PASS",
+   "gate": "G-leave",
+   "kind": "hard for the yes on the tree hash at the person's accept, and for known command forms. A list of known patterns is not a guarantee: an unknown form slips",
+   "platform_dependency": "C2"
+  },
+  {
+   "id": "N4",
+   "name": "protected paths",
+   "rule": "process files, hooks, .claude, the git directory, review files and acceptance tests are written only by the allowed role",
+   "gate": "G-protected",
+   "kind": "deterministic for tool writes; listed shell forms only",
+   "platform_dependency": "C1, C2"
+  },
+  {
+   "id": "N5",
+   "name": "builder never judges own work",
+   "rule": "the author of a section never writes its PASS or ACCEPT",
+   "gate": "G-self",
+   "kind": "deterministic once C1 is confirmed; soft for text written by the main session",
+   "platform_dependency": "C1"
+  },
+  {
+   "id": "N6",
+   "name": "one accepter per step",
+   "rule": "exactly one accepter, never the owner",
+   "gate": "G-accept",
+   "kind": "the build-time test of process.json is hard; who wrote an accept line is hard only with C1; person-only accepts are typed lines (C5)",
+   "platform_dependency": "C1, C5"
+  },
+  {
+   "id": "N7",
+   "name": "real people",
+   "rule": "the person's typed consent line before any talk with real people; nothing identifying in the repo",
+   "gate": "G-entry (the consent line)",
+   "kind": "the typed line is hard; the contact-data scan is beta 2; what notes contain is a reviewer's reading",
+   "platform_dependency": "C5"
+  },
+  {
+   "id": "N8",
+   "name": "skips from the person",
+   "rule": "a skip counts only with the person's typed words and an allowed reason id",
+   "gate": "G-skip",
+   "kind": "deterministic",
+   "platform_dependency": "C5"
+  },
+  {
+   "id": "N9",
+   "name": "fail closed",
+   "rule": "a missing or invalid process file refuses every gated action",
+   "gate": "G-failclosed",
+   "kind": "deterministic except where python3 and sh are both missing (doctor warns)",
+   "platform_dependency": "C8"
+  }
+ ],
+ "advice_rules": [
+  {
+   "id": "A-time",
+   "name": "time box",
+   "rule": "one line in idea.md; /status shows it; no hook"
+  },
+  {
+   "id": "A-spend-runtime",
+   "name": "runtime spend",
+   "rule": "advice plus log; the plugin cannot see a paid call"
+  },
+  {
+   "id": "A-consult",
+   "name": "required consults",
+   "rule": "advice in beta 1; checked at PASS from beta 2"
+  }
+ ],
+ "decisions": {
+  "person_categories": [
+   "rules",
+   "money",
+   "release"
+  ],
+  "note": "a decision record in these categories is accepted only by the person, with a typed YES decision line"
+ },
+ "tier_roles": {
+  "risky": [
+   "tech-lead",
+   "security",
+   "compliance"
+  ]
+ },
+ "probes_global": [
+  {
+   "pattern": "\\b(TODO|TBD|<fill[^>]*>)",
+   "forbid": true,
+   "msg": "placeholder text left in (TODO, TBD or <fill>)"
+  }
+ ],
+ "tier_probes": {
+  "7": {
+   "tiny": [
+    {
+     "pattern": "^##\\s+spec\\b",
+     "msg": "a '## Spec' heading in idea.md"
+    }
+   ]
+  },
+  "2": {
+   "small": [
+    {
+     "pattern": "^report:\\s*\\S",
+     "msg": "a report line in idea.md"
+    }
+   ]
+  }
+ },
+ "later": "see CHANGELOG.md"
+}

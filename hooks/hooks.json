@@ -1,0 +1,51 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'if command -v python3 >/dev/null 2>&1 && python3 -c \"import sys;sys.exit(0 if sys.version_info>=(3,8) else 1)\" 2>/dev/null; then python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/gate.py\" user-prompt; c=$?; [ \"$c\" -eq 0 ] && exit 0; exit 2; else r=$(git rev-parse --show-toplevel 2>/dev/null || pwd); [ -f \"$r/process/process.json\" ] || [ -d \"$r/ideas\" ] || exit 0; echo \"eyesclosed-team: python3 (3.8 or newer) is missing, so the gate refuses in this project. Install python3, then run /eyesclosed-team:doctor.\" >&2; exit 2; fi'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'if command -v python3 >/dev/null 2>&1 && python3 -c \"import sys;sys.exit(0 if sys.version_info>=(3,8) else 1)\" 2>/dev/null; then python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/gate.py\" session-start; c=$?; exit \"$c\"; else r=$(git rev-parse --show-toplevel 2>/dev/null || pwd); [ -f \"$r/process/process.json\" ] || exit 0; echo \"WARNING from eyesclosed-team: python3 (3.8 or newer) is missing, so the gate is not working in this project.\"; exit 0; fi'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'if command -v python3 >/dev/null 2>&1 && python3 -c \"import sys;sys.exit(0 if sys.version_info>=(3,8) else 1)\" 2>/dev/null; then python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/gate.py\" pre-tool; c=$?; [ \"$c\" -eq 0 ] && exit 0; exit 2; else r=$(git rev-parse --show-toplevel 2>/dev/null || pwd); [ -f \"$r/process/process.json\" ] || [ -d \"$r/ideas\" ] || exit 0; echo \"eyesclosed-team: python3 (3.8 or newer) is missing, so the gate refuses in this project. Install python3, then run /eyesclosed-team:doctor.\" >&2; exit 2; fi'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'if command -v python3 >/dev/null 2>&1 && python3 -c \"import sys;sys.exit(0 if sys.version_info>=(3,8) else 1)\" 2>/dev/null; then python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/gate.py\" post-tool; c=$?; exit \"$c\"; else r=$(git rev-parse --show-toplevel 2>/dev/null || pwd); [ -f \"$r/process/process.json\" ] || exit 0; echo \"WARNING from eyesclosed-team: python3 (3.8 or newer) is missing, so the gate is not working in this project.\"; exit 0; fi'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

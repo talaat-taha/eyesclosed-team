@@ -1,0 +1,61 @@
+{
+  "name": "eyesclosed-team",
+  "displayName": "Eyes Closed Team",
+  "version": "0.1.0-beta.1",
+  "description": "A small team process for Claude Code: a goal, a problem, options, a spec, tests, a build, a verdict and a release, with fresh reviewers and hooks that refuse the shortcuts they can see.",
+  "author": { "name": "Eyes Closed" },
+  "license": "MIT",
+  "keywords": ["process", "review", "hooks", "agents", "workflow"],
+  "engines": { "claude-code": ">=2.1.334" },
+  "userConfig": {
+    "gate_mode": {
+      "type": "string",
+      "title": "Gate mode",
+      "description": "enforce refuses the shortcuts the hooks can see. warn only logs WOULD-REFUSE for rules that are not never-off.",
+      "options": ["enforce", "warn"],
+      "default": "enforce"
+    },
+    "check_command": {
+      "type": "string",
+      "title": "Check command",
+      "description": "The command that runs your tests and checks, for example: make check. Used by gate.py check.",
+      "default": ""
+    },
+    "ideas_dir": {
+      "type": "string",
+      "title": "Ideas folder",
+      "description": "Folder for idea files, relative to the project root.",
+      "default": "ideas"
+    },
+    "acceptance_dir": {
+      "type": "string",
+      "title": "Acceptance tests folder",
+      "description": "Folder only the qa role may write.",
+      "default": "acceptance"
+    },
+    "risky_paths": {
+      "type": "string",
+      "title": "Risky paths",
+      "description": "Comma-separated globs always treated as code, for example: *.md,docs/pricing/*",
+      "default": ""
+    },
+    "outbound_tool_patterns": {
+      "type": "string",
+      "title": "Outbound tool patterns",
+      "description": "Comma-separated globs of MCP tool names that send something out of the folder.",
+      "default": "mcp__*__send*,mcp__*__publish*,mcp__*__post_*,mcp__*__upload*"
+    },
+    "model_strong": {
+      "type": "string",
+      "title": "Strong model",
+      "description": "Model alias for the reviewer, tech-lead and security. Informational in beta 1.",
+      "default": "opus"
+    },
+    "model_balanced": {
+      "type": "string",
+      "title": "Balanced model",
+      "description": "Model alias for the other roles. Informational in beta 1.",
+      "default": "sonnet"
+    }
+  }
+}

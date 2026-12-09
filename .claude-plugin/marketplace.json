@@ -1,0 +1,15 @@
+{
+  "name": "eyesclosed-team",
+  "owner": { "name": "Eyes Closed" },
+  "metadata": { "description": "One plugin: a small team process for Claude Code, in beta." },
+  "plugins": [
+    {
+      "name": "eyesclosed-team",
+      "source": "./",
+      "description": "A small team process for Claude Code, with fresh reviewers and hooks that refuse the shortcuts they can see.",
+      "version": "0.1.0-beta.1",
+      "category": "workflow",
+      "license": "MIT"
+    }
+  ]
+}
