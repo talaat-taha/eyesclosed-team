@@ -2,14 +2,14 @@
 
 A small team process for Claude Code. It walks one idea from a goal to a release in 14 short steps, with a fresh reviewer for each step and a few hooks that refuse the shortcuts they can see.
 
-Beta 1. Open source, MIT licence. Written for people who build with Claude Code and want a second pair of eyes that is not the builder.
+Beta 2. Open source, MIT licence. Written for people who build with Claude Code and want a second pair of eyes that is not the builder.
 
 To remove it at any time: `claude plugin uninstall eyesclosed-team`. Your files stay.
 
 ## What you need
 
 - Claude Code 2.1.334 or newer.
-- `python3` (3.8 or newer) and `git` on your PATH. The hooks use only the Python standard library and never use the network. If `python3` is missing or older than 3.8, the gate refuses and says so, but only in a project where the process is on. Elsewhere it stays silent. The code is written for Python 3.8 and the hook tests have run on Python 3.12 and 3.14. They have not been run on 3.8 itself.
+- `python3` (3.8 or newer) and `git` on your PATH. The hooks use only the Python standard library and never use the network. If `python3` is missing or older than 3.8, the gate refuses and says so, but only in a project where the process is on. Elsewhere it stays silent. The code is written for Python 3.8 and the hook tests have run on Python 3.12 and 3.14 for beta 1, and on 3.14 only for beta 2. They have not been run on 3.8 itself.
 - macOS or Linux. Windows is not tested.
 
 ## Install
@@ -55,8 +55,8 @@ To see the steps on a made-up idea first, run `/start sample`.
 | 5 Decide | One option chosen, with a named decider | you |
 | 6 Prove by hand | A pass mark written first, then a cheap real test | reviewer |
 | 7 Spec | Checks a test can answer yes or no | qa (you at tiny and risky) |
-| 8 Design | The flow, with empty, waiting and error states | you |
-| 9 Tech design | Parts, contracts, rollback | reviewer |
+| 8 Design | The flow, with empty, waiting and error states, and something to look at | you |
+| 9 Tech design | Parts, data, contracts, running it, growth, cost for each user, rollback | reviewer |
 | 10 Tests first | Tests written and seen to fail before the build | reviewer |
 | 11 Build | Small commits on the idea's branch | reviewer |
 | 12 Verdict | The check run against the commit | reviewer |
@@ -69,7 +69,7 @@ Ten roles ship as agents: researcher, analyst, psychologist, ux-designer, tech-l
 
 ## What the hooks stop
 
-The hooks are one Python file, `hooks/gate.py`. It exits 2 (refuse) or stays silent. It never says "allow", so it cannot override a refusal from another hook. A check when Claude stops is planned for a later beta (beta 2); beta 1 has none.
+The hooks are one Python file, `hooks/gate.py`. It exits 2 (refuse) or stays silent. It never says "allow", so it cannot override a refusal from another hook. A check when Claude stops is planned for a later beta; this one has none.
 
 "Hard" in this table means the gate refuses the form it names. The platform side (C1, C2, C4, C5, C8) was seen live in `claude -p` only, with a stand-in plugin and not this plugin's own gate; see "What is proven, and what is not".
 
@@ -78,7 +78,7 @@ The hooks are one Python file, `hooks/gate.py`. It exits 2 (refuse) or stays sil
 | U1 | A model forging your yes. Accept, skip, spend, release, consent, tier, team and kill count only as lines you type yourself, recorded with your `git user.name`, the date and a hash of what you accepted | hard for the typed form; seen live in `claude -p` only (C5) |
 | W1 | Writes to `process/`, `hooks/`, `.claude/`, `.git/`, `reviews.md`, `status.md`, `log.jsonl`, the one-shot `.tickets/` folder; the acceptance folder by anyone but qa; a step's output by anyone but its owner; any path outside the project (a temp folder is allowed). Symlinks and `..` that exist when the command is checked are resolved first. A link made and used inside one shell command is closed by refusing a link (`ln`, `cp -s`, `cp -l`) whose source is anything inside the project but a plain file, or a device or `/proc` entry, and by refusing any `..` path in a command that makes a link; a link made in a way the gate has no form for (a program, a script file) is not seen | hard for tool writes (C1, C2) |
 | W2 | A step's output started before its earlier steps are accepted, skipped or off; talking to people with no typed consent; a tier edited down | hard (C2, C4) |
-| W3 | Code written before the spec, tests and design are accepted, or off the idea's branch | warns only in beta 1 (see below) |
+| W3 | Code written before the spec, tests and design are accepted, or off the idea's branch | warns only in this beta (see below) |
 | W4 | Review lines. Only `gate.py line` writes PASS, FAIL and ACCEPT, and only for a call the hook saw and allowed: when a role runs `gate.py line` as one plain command with its own name in `--by`, the hook writes a one-shot ticket (kind, step, role, reason, valid ten minutes) and `gate.py line` writes nothing without a matching ticket. So importing the gate's code (`import gate`, `import sys, gate`, `runpy`, `-m gate`, `PYTHONPATH`), a variable or a glob for the script name, an abbreviated or repeated option (`--b`, two `--by`) and a hand-made hook event write no line. A role's copy of the script under another name or path is treated as the gate when it is run as `<copy> line ...`: any `.py` file, or any name that starts with `gate` (`gate.py` in another folder too), gets a ticket like the real one, because the hook does not check that the file is the plugin's own. The ticket carries only the arguments the hook read. What the copy itself does is not read, because script files are not read. The hook refuses any interpreter or program run by path that is given `line PASS|FAIL|ACCEPT` or a hook-event word, whatever the script is called. It also refuses the owner judging their own work, an accept by the wrong role, a PASS while the form is incomplete, an empty reason, and a third FAIL round without your yes | hard for form and hash; who wrote a line depends on C1 (the ticket records the role the hook saw) |
 | W5 | Secrets in a written file: key prefixes and private-key headers only | hard for the listed patterns (C2) |
 | W7 | A decision record set to `Status: accepted` with no named Decider; for rules, money and release, without your typed `/accept decision`. These record formats are read: `Status: accepted` (also as a numbered line such as `1. Status: accepted`, or with `_` or `*` bold; or `adopted`, `approved`, `final`, `ratified`, `agreed`, `decided`, `enacted`, `signed off`; also with bold, backticks, quotes, brackets, an emoji, a dash or a full-width colon), a `## Status` heading (a closing `##` is fine) with the value on the next line (blank lines and one-line `<!-- -->` comments between are skipped; a bare heading placed before the real `Status:` line does not hide it), YAML front matter, a two- or three-column table row, and a header row with one data row under it. Line endings of any kind, invisible characters, no-break spaces and a second `Category` or `Decider` line are handled, and a placeholder Decider (`tbd`, `tbc`, `unknown`, `nobody`, `whoever`, `anyone`, `name`, `[name]`, `-`, `?`, `to be decided`) does not count as named. The category counts if any word in it is a person category (`money-and-rules`) or one of a short list of near words (`releases`, `launch`, `pricing`, `finance`, `budget`, `cost`, `policy`). Another word for the same thing (`procurement`) is not seen. Any file under `docs/decisions/` is read, whatever its extension. A format that is none of these (for example prose such as "we accepted this") is not seen. Only the Write and Edit tools are checked: a shell write to `docs/decisions/` skips W7 | hard for the tools (C2) |
@@ -91,11 +91,11 @@ If `process/process.json` is missing or invalid, every gated action is refused, 
 
 A hook that runs past its timeout lets the action through. This was seen live, with the stand-in plugin: Claude Code treats a timed-out hook as "no verdict" and the tool call runs. So the gate does not rely on that timeout. Its own alarm fires after 8 seconds, below the 10-second `timeout` that `hooks/hooks.json` sets on every event (`UserPromptSubmit`, `SessionStart`, `PreToolUse`, `PostToolUse`), and on the two gated events (`user-prompt`, `pre-tool`) the alarm exits 2 (refuse). A test checks that the alarm is below the timeout on all four events and that each overrun ends as said. What this does not cover: a stall before the gate's code starts (the `sh` wrapper, `python3` starting up, the fallback branch of the wrapper) is bound only by the 10 seconds, and then the action goes through. The margin is 2 seconds.
 
-An empty `agent_type` is never a role. Claude Code can send an empty `agent_type` (seen on a `SubagentStop` during `/compact`). The gate reads an empty or missing `agent_type` as the main session, which no rule treats as a role, so it never gets a plugin agent's rights (for example, to write a review line). The plugin has no `SubagentStop` hook in beta 1; a test covers the empty value on the tool events.
+An empty `agent_type` is never a role. Claude Code can send an empty `agent_type` (seen on a `SubagentStop` during `/compact`). The gate reads an empty or missing `agent_type` as the main session, which no rule treats as a role, so it never gets a plugin agent's rights (for example, to write a review line). The plugin has no `SubagentStop` hook in this beta; a test covers the empty value on the tool events.
 
 `gate_mode` set to `warn` turns the rules that are not never-off into a log line (`WOULD-REFUSE`). Never-off rules (protected paths, secrets, destructive forms, outbound forms, review-line rules, your typed commands) always enforce.
 
-W3 ships in warn mode in beta 1, because it can refuse real work if a project's layout surprises it. Set `EYESCLOSED_W3=enforce` in your environment to turn it on.
+W3 ships in warn mode in this beta, because it can refuse real work if a project's layout surprises it. Set `EYESCLOSED_W3=enforce` in your environment to turn it on.
 
 ### What is proven, and what is not
 
@@ -171,7 +171,7 @@ Claude Code asks for these when you enable the plugin. Each has a default.
 | `acceptance_dir` | Folder only qa may write | `acceptance` |
 | `risky_paths` | Globs always treated as code | empty |
 | `outbound_tool_patterns` | MCP tool name globs that send something out | send, publish, post, upload |
-| `model_strong`, `model_balanced` | Informational in beta 1 | `opus`, `sonnet` |
+| `model_strong`, `model_balanced` | Informational in this beta | `opus`, `sonnet` |
 
 ## Where things live
 
@@ -199,6 +199,10 @@ seq=4 date=2026-12-08 kind=PASS step=3 by=reviewer h=3f9a2c71b0de chain=9b1c04aa
 ## What it is not
 
 It does not make anyone's work correct. A reviewer is a fresh model reading a file against a written list, and it can be wrong. A PASS means the list held on what it read.
+
+The reviewers are models. They can check that a standard is written and met on paper; whether a design is good and whether people want the product is judged by you and by the people who use it.
+
+A list also cannot ask for what nobody thought to put on it. `skills/build/refs/missing-parts.md` names subjects that plans often leave out. It is longer than it was and still not complete. For anything risky, let a person who knows the field read the tech design.
 
 ## Developing and testing
 

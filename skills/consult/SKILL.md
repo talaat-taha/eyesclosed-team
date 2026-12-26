@@ -1,6 +1,6 @@
 ---
 name: consult
-description: "Asks one role a question through a file and logs it. Use when an owner needs another discipline's answer (for example the engineer asks the tech lead). Advice only in beta 1."
+description: "Asks one role a question through a file and logs it. Use when an owner needs another discipline's answer (for example the engineer asks the tech lead). Advice only in this beta."
 argument-hint: "<role> <question>"
 ---
 

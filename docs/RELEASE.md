@@ -1,6 +1,6 @@
-# Release: eyesclosed-team 0.1.0-beta.1
+# Release: eyesclosed-team 0.1.0-beta.2
 
-Status: the release is one commit holding 88 files, manifest hash `a6752247bfbb1876064ffb941a189832cc376c22633dcae13a76697ba19dc049` (this file is left out of the manifest). It is covered by the Backend PASS (2026-12-09 update round) and QA r10 PASS (`qa/merges/2026-12-09-s03-plugin-beta1.r10.md`). A Compliance review of this commit is still to come; do not update the repo or share the link until it passes.
+Status: 95 files, manifest hash `c6a7dbddbfa7ecbe4ae4c46b9c64a366c96b2a1a4a92b285522faa8a3659dcd3` (this file is left out of the manifest). What changed is in `CHANGELOG.md`. The checks that were run, and those that were not, are in the table below.
 
 ## Tree manifest hash
 
@@ -28,12 +28,12 @@ Remove test leftovers (`__pycache__`, `.qa`) before committing. The gate and the
 
 ## Update (the owner runs this, not an agent)
 
-The repository tl3ttarek/eyesclosed-team exists. The owner replaces `main` with the new commit and tags it. Needs `git`, logged in to GitHub. Check first that `.claude-plugin/plugin.json` reads `0.1.0-beta.1` and that the manifest hash above matches the commit's tree.
+The repository tl3ttarek/eyesclosed-team exists. The owner adds the new commit to `main` and tags it. No force push is needed. Needs `git`, logged in to GitHub. Check first that `.claude-plugin/plugin.json` reads `0.1.0-beta.2` and that the manifest hash above matches the commit's tree.
 
     cd plugin
-    git push --force origin main
-    git tag eyesclosed-team--v0.1.0-beta.1
-    git push origin eyesclosed-team--v0.1.0-beta.1
+    git push origin main
+    git tag eyesclosed-team--v0.1.0-beta.2
+    git push origin eyesclosed-team--v0.1.0-beta.2
 
 The tag form `<plugin>--v<version>` is the one the Claude Code plugin-dependencies docs name (checked 2026-12-07), so a later version can be pinned by tag. The post goes out only after the repo shows the new commit, the LICENSE and the tag.
 
@@ -55,17 +55,17 @@ Installing shows the hooks for review. Tell beta users to read them: they are sh
 
 ## Checks on the release tree
 
-Tree: 88 files, manifest hash `a6752247bfbb1876064ffb941a189832cc376c22633dcae13a76697ba19dc049`, recomputed with the recipe above after removing `__pycache__`. It equals the hash QA r10 cites. Any edit to the tree voids it and every result below.
+Tree: 95 files, manifest hash `c6a7dbddbfa7ecbe4ae4c46b9c64a366c96b2a1a4a92b285522faa8a3659dcd3`, computed with the recipe above, leaving out the untracked `ideas/` folder. Any edit to the tree voids it and every result below.
 
-| Check | Result | File |
-|---|---|---|
-| Backend (about 450 commands through the gate, 186 hook tests) | PASS (2026-12-09 update round) | reported to the PM, no file |
-| QA r10 (186 tests on Python 3.14 and 3.12, `claude plugin validate --strict`, install and uninstall, three scenarios, README against the P0 file) | PASS | `qa/merges/2026-12-09-s03-plugin-beta1.r10.md` |
-| Compliance review of the commit | to come | |
-| Live test P0 (stand-in plugin, `claude -p` only) | PASS, not this plugin's own gate | `qa/merges/2026-12-09-s03-p0-spike.md` |
+| Check | Result |
+|---|---|
+| All hook tests, 204 of them, each file in its own process, on the installed Python only | PASS |
+| `claude plugin validate --strict` | PASS |
+| Fresh review of the first round of changes | 15 points found, all worked in |
+| Compliance review of this tree (2026-12-26, fourth round, by a model). The gate's own code was not read, apart from the version line | PASS |
 
-Not seen live, so not claimed: this plugin's own gate under Claude Code, interactive sessions, the default prompting permission mode, a marketplace install, C6 after compact, the missing-`python3` branch. Try a marketplace install once the repo shows the new commit.
+Not checked for this version: a live run of any step under the new rules, a second Python version, install and uninstall, a marketplace install, the scenarios QA ran for beta.1, and the points beta.1 listed as not seen live. A project that is already started keeps its own copy of `process/process.json`, so the new exit lines reach it only when that file is replaced by the person.
 
 ## Ready to share?
 
-Not until the Compliance review passes, the update is done and the checks after updating are green.
+Not until the update is done and the checks after updating are green.

@@ -14,4 +14,8 @@ Your brief names your step. Read its guide, then run `python3 "${CLAUDE_PLUGIN_R
 - Step 11: `${CLAUDE_PLUGIN_ROOT}/skills/build/steps/11.md`
 - Step 12: `${CLAUDE_PLUGIN_ROOT}/skills/build/steps/12.md`
 
+For steps 7, 8 and 9 also read your step's table in `${CLAUDE_PLUGIN_ROOT}/skills/build/refs/missing-parts.md`: the subjects that a finished-looking plan often leaves out.
+
+The standard for design and engineering is explained in `${CLAUDE_PLUGIN_ROOT}/skills/build/refs/quality-standard.md`. Read it at steps 7, 8, 9 and 12.
+
 Short honest answers pass. Do not pad. Say what you did not check.

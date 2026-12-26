@@ -14,7 +14,7 @@ from .state import (ALWAYS_ON, ID_RE, NAME, PLUGIN_ROOT, TIER_ORDER, Fatal, Idea
                     find_root, git, ideas_dirname, load_process, opt, role_name, section_hash, step_by_id,
                     validate_process)
 
-VERSION = "0.1.0-beta.1"
+VERSION = "0.1.0-beta.2"
 
 
 def _root_and_proc(need_idea=True):

@@ -1,7 +1,7 @@
 {
   "name": "eyesclosed-team",
   "displayName": "Eyes Closed Team",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "A small team process for Claude Code: a goal, a problem, options, a spec, tests, a build, a verdict and a release, with fresh reviewers and hooks that refuse the shortcuts they can see.",
   "author": { "name": "Eyes Closed" },
   "license": "MIT",
@@ -48,13 +48,13 @@
     "model_strong": {
       "type": "string",
       "title": "Strong model",
-      "description": "Model alias for the reviewer, tech-lead and security. Informational in beta 1.",
+      "description": "Model alias for the reviewer, tech-lead and security. Informational in this beta.",
       "default": "opus"
     },
     "model_balanced": {
       "type": "string",
       "title": "Balanced model",
-      "description": "Model alias for the other roles. Informational in beta 1.",
+      "description": "Model alias for the other roles. Informational in this beta.",
       "default": "sonnet"
     }
   }

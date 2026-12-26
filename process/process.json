@@ -1,7 +1,7 @@
 {
  "schema_version": "1",
- "date": "2026-12-08",
- "status": "in force (beta 1)",
+ "date": "2026-12-26",
+ "status": "in force (beta 2)",
  "note": "The process as data. The hooks, the skills and the status screen read this file. check = deterministic means a script can check a file, field, hash, date or log line; judgment means a reviewer reads it. Copied into a project's process/ folder by gate.py init, then edited by hand by the person only.",
  "roles": [
   "person",
@@ -156,7 +156,7 @@
  },
  "consults": {
   "beta_1": "advice: a consult goes through the orchestrator and is logged; nothing is checked at PASS",
-  "required_checked_from": "beta 2",
+  "required_checked_from": "a later beta",
   "required": [
    {
     "from": "tech-lead",
@@ -263,7 +263,7 @@
     "4b": "a person uses it",
     "4c": "code is an option",
     "8": "visible",
-    "9": "contract, trust boundary or spend changes",
+    "9": "contract, trust boundary or spend changes, or it stores data, runs as a service, or is a new product with code",
     "13": "leaves_folder"
    },
    "notes": "step 6 may be skipped with a typed reason"
@@ -297,7 +297,7 @@
     "12": "compliance",
     "13": "compliance"
    },
-   "notes": "tech-lead, security and compliance come on at this tier. Step 7 is accepted by the person (accepter_by_tier). Hold-out tests in step 10 come in beta 2."
+   "notes": "tech-lead, security and compliance come on at this tier. Step 7 is accepted by the person (accepter_by_tier). Hold-out tests in step 10 come in a later beta."
   }
  },
  "tier_rules": {
@@ -330,7 +330,7 @@
    "tiny_if": "all answers no (a visible change with no new behaviour, price or claim stays tiny)"
   },
   "can_only_be_raised": true,
-  "raise_by": "orchestrator proposal confirmed by the person; an automatic raise from changed paths in config comes in beta 2",
+  "raise_by": "orchestrator proposal confirmed by the person; an automatic raise from changed paths in config comes in a later beta",
   "lowering": "never; use skips with typed reasons instead",
   "when_in_doubt": "choose higher",
   "accepter_by_tier": {
@@ -494,6 +494,10 @@
     {
      "text": "outcome is a change in the world, not a feature name",
      "check": "judgment"
+    },
+    {
+     "text": "a quality line: trial or production, and up to three reference products if people will look at it",
+     "check": "judgment"
     }
    ],
    "reject_if": [
@@ -631,12 +635,17 @@
     {
      "text": "each option: what it is; what must be true",
      "check": "deterministic"
+    },
+    {
+     "text": "the reasoning: whose problem at which moment, how it is done today (rivals tried, or 'not tried' with why), how it will fail, and which result proves the choice wrong; guesses marked",
+     "check": "judgment"
     }
    ],
    "reject_if": [
     "options differ only in size",
     "do nothing missing",
-    "option with no 'must be true'"
+    "option with no 'must be true'",
+    "the reasoning only repeats the request"
    ],
    "output": "options.md",
    "loop_cap": 2,
@@ -692,12 +701,17 @@
     {
      "text": "costs and benefits sourced or marked as a guess",
      "check": "judgment"
+    },
+    {
+     "text": "if sold or costly to run: cost per user at the first and the target size, light and heavy use, against the price; or 'no running cost'",
+     "check": "judgment"
     }
    ],
    "reject_if": [
     "option missing",
     "unsourced number not marked as guess",
-    "metric unrelated to step 1"
+    "metric unrelated to step 1",
+    "credits, a trial or a discount counted as the normal price"
    ],
    "output": "assess-business.md",
    "loop_cap": 2,
@@ -806,6 +820,10 @@
     {
      "text": "time estimate honest for a version one person can build",
      "check": "judgment"
+    },
+    {
+     "text": "outside services named with quota, approval time, terms and country rules, or 'none'",
+     "check": "judgment"
     }
    ],
    "reject_if": [
@@ -867,6 +885,10 @@
     {
      "text": "status accepted",
      "check": "deterministic"
+    },
+    {
+     "text": "if people already use something else: what is matched, beaten and left out, how fast it could be copied, and the side-by-side test with its pass mark; else 'nothing replaced'",
+     "check": "judgment"
     }
    ],
    "reject_if": [
@@ -1013,12 +1035,25 @@
     {
      "text": "every criterion is observable: a test could fail it",
      "check": "judgment"
+    },
+    {
+     "text": "each limit on who can use it (device, platform, country, size) has evidence or is marked a guess, or 'no limits'",
+     "check": "judgment"
+    },
+    {
+     "text": "if it replaces a tool in use: what people would miss, each marked now, later or never",
+     "check": "judgment"
+    },
+    {
+     "text": "a written standard for design and engineering, by path, at the level of step 1: each line has a number or a yes/no, a check, who does it and the step it is due; dropped lines have a reason. If step 3 is off, the reasoning is here. At tiny and small, and for a bug fix: one line is enough, such as 'as the rest of the project', and no reasoning page",
+     "check": "judgment"
     }
    ],
    "reject_if": [
     "criterion with no measure ('fast', 'intuitive')",
     "no non-goals",
-    "story with no persona"
+    "story with no persona",
+    "a standard nobody can fail ('clean', 'modern', 'scalable')"
    ],
    "output": "spec.md",
    "loop_cap": 2,
@@ -1066,12 +1101,26 @@
     {
      "text": "words match what step 2 users said",
      "check": "judgment"
+    },
+    {
+     "text": "a preview line: something the person can look at, and what it leaves out",
+     "check": "judgment"
+    },
+    {
+     "text": "a look line: which finished drawing the person chose, from which directions, before the detail was written, and where they said so; or 'not needed' with a reason",
+     "check": "judgment"
+    },
+    {
+     "text": "each design line of the standard that a drawing can show is met, with what was measured or looked at; each of the others says at which later step it is checked",
+     "check": "judgment"
     }
    ],
    "reject_if": [
     "criterion with no flow",
     "no error state",
-    "labels users never used"
+    "labels users never used",
+    "nothing to look at",
+    "the look was never shown to the person, or they turned it down"
    ],
    "output": "design.md",
    "loop_cap": 2,
@@ -1085,6 +1134,14 @@
     {
      "pattern": "^#+\\s",
      "msg": "at least one heading"
+    },
+    {
+     "pattern": "^[ \\t]*([-*][ \\t]+)?(\\*\\*)?[Pp]review(\\*\\*)?:(\\*\\*)?[ \\t]*[^\\s*]",
+     "msg": "a 'preview:' line with something after it (the path is not checked)"
+    },
+    {
+     "pattern": "^[ \\t]*([-*][ \\t]+)?(\\*\\*)?[Ll]ook(\\*\\*)?:(\\*\\*)?[ \\t]*[^\\s*]",
+     "msg": "a 'look:' line with something after it (whether the person really chose is not checked)"
     }
    ]
   },
@@ -1108,7 +1165,7 @@
    "parallel_group": "prepare",
    "entry": [
     "dep:7",
-    "a contract, trust boundary or spend changes"
+    "a contract, trust boundary or spend changes, or it stores data, runs as a service, or is a new product with code"
    ],
    "exit": [
     {
@@ -1126,11 +1183,29 @@
     {
      "text": "rollback line for anything that leaves the folder",
      "check": "deterministic"
+    },
+    {
+     "text": "a parts line or table. Data: every table or file with fields, types, keys and what a delete removes. Interfaces: input, output, errors and who may call. Running it: where, who watches, backup and restore. Load: how many at once and what breaks first. Also outside limits, growth at 10 and 50 times, cost per user, costly-to-change choices. Each worked out, or 'not needed' with a reason, or 'later' with a step or date",
+     "check": "judgment"
+    },
+    {
+     "text": "cost per user held against step 4a (or the step 1 goal if 4a is off or skipped), or 'no running cost'; if it no longer fits, said in the first lines",
+     "check": "judgment"
+    },
+    {
+     "text": "every guess names the build step that measures it",
+     "check": "judgment"
+    },
+    {
+     "text": "each engineering line of the standard has a place in the design, and the hardest part is proven, or has a trial planned before the rest is built",
+     "check": "judgment"
     }
    ],
    "reject_if": [
     "trigger fired and artifact missing",
-    "spend without a yes line"
+    "spend without a yes line",
+    "a part left out with no reason",
+    "a part named but not worked out (a product name or one word is not a data model or an interface)"
    ],
    "output": "tech-design.md",
    "loop_cap": 2,
@@ -1147,6 +1222,10 @@
     {
      "pattern": "^#+\\s",
      "msg": "at least one heading"
+    },
+    {
+     "pattern": "^([ \\t]*([-*][ \\t]+)?(\\*\\*)?[Pp]arts(\\*\\*)?:(\\*\\*)?[ \\t]*[^\\s*]|(?P<h>#+)[ \\t]*([\\d.]+[ \\t]+)?[Pp]arts[ \\t]*:?[ \\t]*\\r?\\n\\s*((?P=h)#+(?!#)[^\\n]*\\n\\s*)*[^\\s#])",
+     "msg": "a 'parts:' line, or a 'Parts' heading with the table or list under it"
     }
    ]
   },
@@ -1191,7 +1270,7 @@
     {
      "text": "risky tier only: hold-out set that engineers never see",
      "check": "deterministic",
-     "release": "beta 2"
+     "release": "a later beta"
     }
    ],
    "reject_if": [
@@ -1315,12 +1394,17 @@
     {
      "text": "verdict shown to the person unedited, line 1 first",
      "check": "deterministic"
+    },
+    {
+     "text": "each line of the standard scored too, or 'no standard' at tiny and small; the side-by-side test of step 5 has its result, or says when it is due, if one was planned",
+     "check": "judgment"
     }
    ],
    "reject_if": [
     "report claims more than the output shows",
     "criterion unscored",
-    "verdict on a different commit"
+    "verdict on a different commit",
+    "a line of the standard failed or was left out, and the report does not say so"
    ],
    "output": "verdict.md",
    "loop_cap": 2,
@@ -1501,7 +1585,7 @@
    "G-skip-valid": "cut: a reviewer cannot check the evidence behind a reason; the count of skips by reason in /status is the check",
    "G-timebox": "the time box is one advice line in idea.md; /status shows the day count",
    "G-loop": "kept only as the round counter inside gate.py line (rule W4)",
-   "G-consent": "kept as the typed consent line, an entry condition of G-entry; the contact-data scan is beta 2"
+   "G-consent": "kept as the typed consent line, an entry condition of G-entry; the contact-data scan comes in a later beta"
   },
   "note": "13 gates. A gate marked deterministic is only as hard as its platform_dependency is confirmed in the P0 spike."
  },
@@ -1534,7 +1618,7 @@
   },
   "reopen": {
    "beta 1": "step reopens when its section hash changes",
-   "beta 2": "direct dependents marked by hash chain"
+   "later": "direct dependents marked by hash chain"
   },
   "counter": "the round count is a counter inside gate.py line (rule W4), not a separate rule"
  },
@@ -1562,7 +1646,7 @@
   "person_may_change_at": "1",
   "later": "can only be shortened",
   "one_line": "stored in idea.md; /status shows the day count, 'time box reached' at 1x and 'time box passed, ask the person' at 2x",
-  "hook_rule": "none in beta 1; a refusal at 2x is beta 2 and only if the beta shows overruns"
+  "hook_rule": "none in beta 1; a refusal at 2x comes in a later beta and only if the beta shows overruns"
  },
  "files": {
   "idea_folder": "ideas/<idea-id>/",
@@ -1631,7 +1715,7 @@
    "name": "real people",
    "rule": "the person's typed consent line before any talk with real people; nothing identifying in the repo",
    "gate": "G-entry (the consent line)",
-   "kind": "the typed line is hard; the contact-data scan is beta 2; what notes contain is a reviewer's reading",
+   "kind": "the typed line is hard; the contact-data scan comes in a later beta; what notes contain is a reviewer's reading",
    "platform_dependency": "C5"
   },
   {
@@ -1665,7 +1749,7 @@
   {
    "id": "A-consult",
    "name": "required consults",
-   "rule": "advice in beta 1; checked at PASS from beta 2"
+   "rule": "advice in beta 1; checked at PASS from a later beta"
   }
  ],
  "decisions": {

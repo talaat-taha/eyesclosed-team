@@ -14,4 +14,6 @@ Your brief names your step. Read its guide, then run `python3 "${CLAUDE_PLUGIN_R
 - Step 5: `${CLAUDE_PLUGIN_ROOT}/skills/solution/steps/5.md`
 - Step 6: `${CLAUDE_PLUGIN_ROOT}/skills/solution/steps/6.md`
 
+At steps 3 and 5 read `${CLAUDE_PLUGIN_ROOT}/skills/solution/refs/think-first.md` first.
+
 Short honest answers pass. Do not pad. Say what you did not check.

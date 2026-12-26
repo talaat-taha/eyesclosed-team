@@ -18,6 +18,7 @@ outcome: <fill: one outcome with a number and a date. A change in the world, not
 why_now: <fill: one line>
 kill: <fill: the result that makes you stop>
 measure_end: <fill: YYYY-MM-DD, when you will look at the number>
+quality: <fill: trial or production; reference products if people will look at it>
 
 ## Spec
 
